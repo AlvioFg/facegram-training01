@@ -6,6 +6,7 @@ use App\Models\Follow;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Monolog\Formatter\LogglyFormatter;
 
 class FollowController extends Controller
 {
@@ -71,5 +72,30 @@ class FollowController extends Controller
 
         return response()->noContent();
 
+    }
+
+    public function index(Request $request, $username)
+    {
+
+        $user = User::where('username', $username)->first();
+
+        if(!$user){
+            return response()->json([
+               'message' => 'User not found'
+            ], 404);
+        }
+
+        $following = $user->following()
+            ->with('following')
+            ->get()
+            ->map(fn ($item) => [
+                ...$item->following->only(['id', 'full_name', 'username', 'bio', 'is_private']),
+                'created_at' => $item->created_at?->format('Y-m-d H:i:s'),
+                'is_requested' => !(bool) $item->is_accepted
+            ]);
+
+        return response()->json([
+            'following' => $following
+        ], 200);
     }
 }

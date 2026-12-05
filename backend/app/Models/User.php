@@ -46,6 +46,6 @@ class User extends Authenticatable
 
     public function following(): HasMany
     {
-        return $this->HasMany(Follow::class, 'followers_id');
+        return $this->HasMany(Follow::class, 'follower_id');
     }
 }
