@@ -47,4 +47,29 @@ class FollowController extends Controller
             'status' => $newFollow->is_accepted ? 'following' : 'requested'
         ], 200);
     }
+
+    public function unfollow(Request $request, $username)
+    {
+        $me = $request->user();
+        $to = User::where('username', $username)->first();
+
+        if (!$to){
+            return response()->json([
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        $alreadyFollow = Follow::where('follower_id', $me->id)->where('following_id', $to->id);
+
+        if(!$alreadyFollow){
+            return response()->json([
+                'message' => 'You are not following the user'
+            ], 422);
+        }
+
+        $alreadyFollow->delete();
+
+        return response()->noContent();
+
+    }
 }
