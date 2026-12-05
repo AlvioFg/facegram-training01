@@ -32,7 +32,7 @@ class PostController extends Controller
 
         return response()->json([
             'message' => 'Create post success'
-        ]);
+        ], 201);
     }
 
     public function destroy(Request $request, $id)
@@ -71,7 +71,7 @@ class PostController extends Controller
         }
 
         $page = (int) $request->query('page', '0');
-        $size = (int) $request->query('page', '10');
+        $size = (int) $request->query('size', '10');
 
         $post = Post::with(['user', 'attachments'])
                 ->latest()
