@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Follow;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Monolog\Formatter\LogglyFormatter;
 
 class FollowController extends Controller
 {
@@ -97,5 +95,38 @@ class FollowController extends Controller
         return response()->json([
             'following' => $following
         ], 200);
+    }
+
+    public function accept(Request $request, $username)
+    {
+        $me = $request->id;
+        $to = User::where('username', $username)->first();
+
+        if (!$to) {
+            return response()->json([
+                'message' => 'User not found'
+            ]);
+        }
+
+        $follow = Follow::where('follower_id', $me->id)
+            ->where('following_id', $to->id)->first();
+
+        if (!$follow) {
+            return response()->json(['message' => 'The user is not following you'], 422);
+        }
+
+        if ($follow->is_accepted){
+            return response()->json([
+                'message' => 'Follow request is already accepted'
+            ], 422);
+        }
+
+        $follow->update([
+            'is_accepted' => true
+        ]);
+
+        return response()->json([
+            'message' => 'Follow request accepted'
+        ]);
     }
 }

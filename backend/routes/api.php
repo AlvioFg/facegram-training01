@@ -19,6 +19,6 @@ Route::prefix('v1')->group(function(){
         Route::delete('/users/{username}/unfollow', [\App\Http\Controllers\FollowController::class, 'unfollow']);
         Route::get('/users/{username}/following', [\App\Http\Controllers\FollowController::class, 'index']);
 
-        Route::put('/users/{username}/accept', [\App\Http\Controllers\FollowController::class, 'accept]')
+        Route::put('/users/{username}/accept', [\App\Http\Controllers\FollowController::class, 'accept']);
     });
 });
