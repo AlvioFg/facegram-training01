@@ -99,7 +99,7 @@ class FollowController extends Controller
 
     public function accept(Request $request, $username)
     {
-        $me = $request->id;
+        $me = $request->user();
         $to = User::where('username', $username)->first();
 
         if (!$to) {
@@ -108,8 +108,8 @@ class FollowController extends Controller
             ]);
         }
 
-        $follow = Follow::where('follower_id', $me->id)
-            ->where('following_id', $to->id)->first();
+        $follow = Follow::where('follower_id', $to->id)
+            ->where('following_id', $me->id)->first();
 
         if (!$follow) {
             return response()->json(['message' => 'The user is not following you'], 422);
