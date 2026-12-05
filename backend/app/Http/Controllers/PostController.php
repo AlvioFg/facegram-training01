@@ -49,5 +49,9 @@ class PostController extends Controller
                 'message' => 'Forbidden access'
             ], 403);
         }
+
+        $post->delete();
+
+        return response()->noContent();
     }
 }
