@@ -47,7 +47,7 @@ class PostController extends Controller
         if($post->user_id !== $request->user_id){
             return response()->json([
                 'message' => 'Forbidden access'
-            ], 422);
+            ], 403);
         }
     }
 }
