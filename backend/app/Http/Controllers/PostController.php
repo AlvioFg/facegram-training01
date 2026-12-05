@@ -36,6 +36,18 @@ class PostController extends Controller
 
     public function destroy(Request $request, $id)
     {
+        $post = Post::find($id);
 
+        if(!$post){
+            return response()->json([
+                'message' => 'Post not found'
+            ], 404);
+        }
+
+        if($post->user_id !== $request->user_id){
+            return response()->json([
+                'message' => 'Forbidden access'
+            ], 422);
+        }
     }
 }
