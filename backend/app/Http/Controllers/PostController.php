@@ -45,7 +45,7 @@ class PostController extends Controller
             ], 404);
         }
 
-        if($post->user_id !== (int) $request->user()->id){
+        if((int) $post->user_id !== (int) $request->user()->id){
             return response()->json([
                 'message' => 'Forbidden access'
             ], 403);
@@ -60,7 +60,7 @@ class PostController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'page' => 'nullable|integer|min:0',
-            'size' => 'nullable|numeric|min:10'
+            'size' => 'nullable|numeric|min:1'
         ]);
 
         if($validator->fails()){
