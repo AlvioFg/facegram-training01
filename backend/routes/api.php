@@ -9,4 +9,8 @@ Route::prefix('v1')->group(function(){
         Route::post('login', [\App\Http\Controllers\AuthController::class, 'login']);
         Route::post('logout', [\App\Http\Controllers\AuthController::class, 'logout'])->middleware('auth:sanctum');
     });
+
+    Route::middleware('auth:sanctum')->group(function() {
+        Route::post('posts', [\App\Http\Controllers\PostController::class, 'create']);
+    });
 });
