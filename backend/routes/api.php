@@ -14,5 +14,7 @@ Route::prefix('v1')->group(function(){
         Route::post('posts', [\App\Http\Controllers\PostController::class, 'create']);
         Route::DELETE('posts/{id}', [\App\Http\Controllers\PostController::class, 'destroy']);
         Route::get('posts', [\App\Http\Controllers\PostController::class, 'index']);
+
+        Route::POST('/users/{username}/follow', [\App\Http\Controllers\FollowController::class, 'follow']);
     });
 });

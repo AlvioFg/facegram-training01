@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Follow;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class FollowController extends Controller
+{
+    public function follow(Request $request, $username)
+    {
+        $me = $request->user();
+        $to = User::where('username', $username)->first();
+
+        if (!$to) {
+            return response()->json([
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        if ((int)$to->id === (int)$me->id) {
+            return response()->json([
+                'message' => 'You are not allowed to follow yourself'
+            ], 422);
+        }
+
+        $follow = Follow::where('follower_id', $me->id)->where('following_id', $to->id)->first();
+
+
+        if ($follow) {
+            return response()->json([
+                'message' => 'You are already follow',
+                'status' => $follow->is_accepted ? 'following' : 'requested'
+            ], 422);
+        }
+
+        $newFollow = Follow::create([
+            'follower_id' => $me->id,
+            'following_id' => $to->id,
+            'is_accepted'=> !$to->is_private
+        ]);
+
+        return response()->json([
+            'message' => 'Follow success',
+            'status' => $newFollow->is_accepted ? 'following' : 'requested'
+        ], 200);
+    }
+}
