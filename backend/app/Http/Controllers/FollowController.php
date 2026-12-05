@@ -31,7 +31,7 @@ class FollowController extends Controller
 
         if ($follow) {
             return response()->json([
-                'message' => 'You are already follow',
+                'message' => 'You are already followed',
                 'status' => $follow->is_accepted ? 'following' : 'requested'
             ], 422);
         }
