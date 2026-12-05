@@ -59,7 +59,7 @@ class FollowController extends Controller
             ], 404);
         }
 
-        $alreadyFollow = Follow::where('follower_id', $me->id)->where('following_id', $to->id);
+        $alreadyFollow = Follow::where('follower_id', $me->id)->where('following_id', $to->id)->first();
 
         if(!$alreadyFollow){
             return response()->json([
