@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\PostAttachment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class PostController extends Controller
 {
@@ -53,5 +54,35 @@ class PostController extends Controller
         $post->delete();
 
         return response()->noContent();
+    }
+
+    public function index(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'page' => 'nullable|integer|min:0',
+            'size' => 'nullable|numeric|min:10'
+        ]);
+
+        if($validator->fails()){
+            return response()->json([
+                'message' => 'Invalid field',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $page = (int) $request->query('page', '0');
+        $size = (int) $request->query('page', '10');
+
+        $post = Post::with(['user', 'attachments'])
+                ->latest()
+                ->skip($page * $size)
+                ->take($size)
+                ->get();
+
+        return response()->json([
+            'page' => $page,
+            'size' => $size,
+            'posts' => $post
+        ], 200);
     }
 }

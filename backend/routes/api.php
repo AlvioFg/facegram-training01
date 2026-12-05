@@ -13,5 +13,6 @@ Route::prefix('v1')->group(function(){
     Route::middleware('auth:sanctum')->group(function() {
         Route::post('posts', [\App\Http\Controllers\PostController::class, 'create']);
         Route::DELETE('posts/{id}', [\App\Http\Controllers\PostController::class, 'destroy']);
+        Route::get('posts', [\App\Http\Controllers\PostController::class, 'index']);
     });
 });
