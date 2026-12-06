@@ -129,4 +129,28 @@ class FollowController extends Controller
             'message' => 'Follow request accepted'
         ]);
     }
+
+    public function followers($username)
+    {
+        $user = User::where('username', $username)->first();
+
+        if(!$user){
+            return response()->json([
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        $followers = $user->followers()
+            ->with('follower')
+            ->get()
+            ->map(fn ($item) => [
+                ...$item->follower->only(['id', 'full_name', 'username', 'bio', 'is_private']),
+                'created_at' => $item->created_at?->format('Y-m-d H:i:s'),
+                'is_requested' => !(bool) $item->is_accepted
+            ]);
+
+        return response()->json([
+            'followers' => $followers
+        ], 200);
+    }
 }

@@ -20,5 +20,6 @@ Route::prefix('v1')->group(function(){
         Route::get('/users/{username}/following', [\App\Http\Controllers\FollowController::class, 'index']);
 
         Route::put('/users/{username}/accept', [\App\Http\Controllers\FollowController::class, 'accept']);
+        Route::get('/users/{username}/followers', [\App\Http\Controllers\FollowController::class, 'followers']);
     });
 });
